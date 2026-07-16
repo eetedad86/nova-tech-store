@@ -256,7 +256,7 @@ export default async function Home() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl px-4 py-6 lg:px-8 lg:py-10">
+      <div className="mx-auto max-w-7xl px-4 py-6 lg:px-8 lg:py-8">
         <section className="relative overflow-hidden rounded-[2rem] bg-slate-950 text-white lg:rounded-[2.75rem]">
           <div className="hero-grid absolute inset-0 opacity-50" />
 
@@ -360,7 +360,7 @@ export default async function Home() {
 
         <section
           id="categories"
-          className="scroll-mt-32 py-16 lg:py-24"
+          className="scroll-mt-32 py-12 lg:py-16"
         >
           <div className="mb-8 flex items-end justify-between gap-5">
             <div>
@@ -382,7 +382,7 @@ export default async function Home() {
             </Link>
           </div>
 
-          <div className="no-scrollbar flex snap-x gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-4 lg:overflow-visible">
+          <div className="adaptive-category-grid no-scrollbar">
             {categories.length > 0 ? (
               categories.map((category) => (
                 <Link
@@ -390,7 +390,7 @@ export default async function Home() {
                   href={`/products?category=${encodeURIComponent(
                     category.name
                   )}`}
-                  className="group soft-shadow relative min-w-[260px] snap-start overflow-hidden rounded-3xl bg-slate-900 lg:min-w-0"
+                  className="group soft-shadow relative overflow-hidden rounded-3xl bg-slate-900"
                 >
                   {category.image_url ? (
                     <div
@@ -431,7 +431,7 @@ export default async function Home() {
 
         <section
           id="products"
-          className="scroll-mt-32 pb-16 lg:pb-24"
+          className="scroll-mt-32 pb-12 lg:pb-16"
         >
           <div className="mb-8 flex items-end justify-between gap-5">
             <div>
@@ -453,11 +453,11 @@ export default async function Home() {
           </div>
 
           {products.length > 0 ? (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="adaptive-product-grid">
               {products.map((product) => (
                 <article
                   key={product.id}
-                  className="product-shadow group rounded-[1.75rem] border border-slate-200/70 bg-white p-3 transition duration-300 hover:-translate-y-2 hover:border-blue-200"
+                  className="product-shadow group w-full rounded-[1.75rem] border border-slate-200/70 bg-white p-3 transition duration-300 hover:-translate-y-2 hover:border-blue-200"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100">
                     {product.image_url ? (
@@ -575,7 +575,7 @@ export default async function Home() {
 
         <section
           id="special"
-          className="relative mb-16 overflow-hidden rounded-[2rem] bg-gradient-to-l from-blue-700 via-blue-600 to-violet-600 px-6 py-12 text-white sm:px-10 lg:mb-24 lg:px-16"
+          className="relative mb-12 overflow-hidden rounded-[2rem] bg-gradient-to-l from-blue-700 via-blue-600 to-violet-600 px-6 py-12 text-white sm:px-10 lg:mb-16 lg:px-16"
         >
           <div className="absolute -left-24 -top-24 h-64 w-64 rounded-full border-[40px] border-white/5" />
 
@@ -607,7 +607,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="grid gap-4 pb-16 sm:grid-cols-2 lg:grid-cols-4 lg:pb-24">
+        <section className="grid gap-4 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:pb-16">
           {[
             [
               "ارسال سریع",
